@@ -1,5 +1,7 @@
 # Controls
 
+[Home](Home) → Controls
+
 Use an SDL-compatible controller or the on-screen touch controls. A controller is recommended, not required.
 
 ## Touch controls
@@ -12,7 +14,7 @@ The fixed layout follows Microsoft's thumb-arc guidance:
 
 Touch input acts as player 1's controller, so controller rebinding also applies. Looking uses the right stick, not a free-swipe area. Button presses provide short haptic feedback.
 
-## Gyro aiming (testing.7+)
+## Gyro aiming (0.1.0-testing.7 and newer)
 
 Open **Recomp Settings → CONTROLLER → GYRO**. Enable **GYRO AIMING** (off by default) and select **GYRO SOURCE → PHONE** (Android default). Existing source selections are preserved.
 
@@ -36,3 +38,11 @@ Open **Recomp Settings → CONTROLLER → GENERAL**:
 Connecting or disconnecting a controller updates automatic visibility within about a quarter second.
 
 Positions and sizes are fixed; there is no layout editor. Triggers are fully pressed or released, not partially pressed. Touch controls can overlap the game HUD—adjust opacity if needed.
+
+## Defaults and existing settings
+
+Gyro aiming is off by default; PHONE is the Android default gyro source. Existing selections are retained on update. Skip intro movies defaults to ON for new/reset settings; saved preferences are not overwritten.
+
+The launcher supports native touch and controller/keyboard focus navigation. In-game control settings are separate from launcher navigation.
+
+[Next: Graphics and Turnip](Graphics-and-Turnip) · [Troubleshooting](Troubleshooting)

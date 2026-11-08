@@ -1,20 +1,38 @@
-# SCDA Android
+# SCDA Android — Player guide
 
-Unofficial original-Xbox recompilation port for **Android ARM64 and x86_64**. Campaign only. Bring your own supported Xbox game; no game files are included.
+Unofficial Android port of the **original-Xbox Splinter Cell: Double Agent recompilation**. Campaign only. Bring your own supported Xbox game; no game content is included.
 
-- [Setup and supported game](Setup)
-- [Controller and touch controls](Controls)
-- [Tested devices and limitations](Compatibility)
-- [Troubleshooting and bug reports](Troubleshooting)
+**Current release: [0.2.0-testing.1](https://github.com/mogeldev/SCDA-XBERecomp-android/releases/tag/v0.2.0-testing.1)** — testing prerelease, not stable. One APK supports **ARM64 + x86_64**. Android 10 remains experimental.
 
-[Download releases](https://github.com/mogeldev/SCDA-XBERecomp-android/releases) · [Report a bug](https://github.com/mogeldev/SCDA-XBERecomp-android/issues)
+## Start here
 
-Testing prereleases, not stable. **Android 10 support is experimental.** Install updates over the existing app; uninstalling or clearing app data deletes saves/settings.
+| Step | Guide | What you will find |
+|---|---|---|
+| 1 | [Setup](Setup) | Device requirements, supported game hashes, import and Windows builder |
+| 2 | [Launcher and updates](Launcher-and-Updates) | New launcher, compilation/resume, safe updates and license notices |
+| 3 | [Controls](Controls) | Controller, touch controls and phone gyro aiming |
+| 4 | [Graphics and Turnip](Graphics-and-Turnip) | Resolution, optional driver selection, detection and recovery |
+| 5 | [Compatibility](Compatibility) | Tested devices, version-specific evidence and open coverage |
+| 6 | [Troubleshooting](Troubleshooting) | Common errors and what to include in bug reports |
 
-## Developer documentation
+**Updating? Install over the existing app. Do not uninstall or clear app data:** that deletes saves/settings. A working game installation does not need reimporting for an ordinary update.
 
-Versioned build instructions, release policy and technical history remain in the main repository:
+## What's new in 0.2.0-testing.1
 
-[Build](https://github.com/mogeldev/SCDA-XBERecomp-android/blob/main/android/BUILDING.md) · [Tests](https://github.com/mogeldev/SCDA-XBERecomp-android/blob/main/android/tests/README.md) · [Port notes](https://github.com/mogeldev/SCDA-XBERecomp-android/blob/main/ANDROID_PORT_NOTES.md) · [Release policy](https://github.com/mogeldev/SCDA-XBERecomp-android/blob/main/RELEASING.md)
+- Native landscape launcher inspired by the in-game menus, with requirements categories and a license reader.
+- Optional bundled **Turnip universal v4.5** with supported-Adreno detection. Manufacturer driver remains default; full app restart required when switching.
+- About **11% higher sampled FPS in one stationary Adreno 710 scene**, not a general performance guarantee. See [test scope](Graphics-and-Turnip#measured-result).
 
-For PC, see [TGP482's upstream project](https://github.com/TGP482/SCDA-XBERecomp). Thanks to TGP482 and the upstream contributors for making this port possible!
+## Downloads and support
+
+[Release downloads and checksums](https://github.com/mogeldev/SCDA-XBERecomp-android/releases) · [Report a bug](https://github.com/mogeldev/SCDA-XBERecomp-android/issues)
+
+Each release includes the APK, matching Windows builder, corresponding-source bundle and checksums. Never distribute player-generated game ZIPs or game libraries.
+
+## Developer documentation and credits
+
+Engineering documentation remains versioned in the main repository:
+
+[Android build](https://github.com/mogeldev/SCDA-XBERecomp-android/blob/main/android/BUILDING.md) · [Tests](https://github.com/mogeldev/SCDA-XBERecomp-android/blob/main/android/tests/README.md) · [Port notes](https://github.com/mogeldev/SCDA-XBERecomp-android/blob/main/ANDROID_PORT_NOTES.md) · [Release policy](https://github.com/mogeldev/SCDA-XBERecomp-android/blob/main/RELEASING.md)
+
+Based on [TGP482's upstream project](https://github.com/TGP482/SCDA-XBERecomp). Thanks to TGP482 and its contributors. For PC, use the upstream project; this fork focuses on Android. Optional Turnip builds are provided by [Vauzi-17/710](https://github.com/Vauzi-17/710); loading uses libadrenotools and volk.

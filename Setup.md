@@ -1,5 +1,9 @@
 # Setup
 
+[Home](Home) → Setup
+
+Current release: **[0.2.0-testing.1](https://github.com/mogeldev/SCDA-XBERecomp-android/releases/tag/v0.2.0-testing.1)** (prerelease).
+
 ## Requirements
 
 - Android 10+, ARM64 or x86_64, Vulkan 1.1. **Android 10 is experimental.**
@@ -41,9 +45,15 @@ No SDK or compiler installation is required on the player's Windows PC. See the 
 
 **Keep the resulting game ZIP private.** It contains your game and compiled game code, neither of which may be redistributed as part of this project.
 
+## After setup
+
+The new landscape launcher shows **Play**, update checking, requirements and license notices. The Vulkan-driver row appears on eligible Adreno devices. See [Launcher and updates](Launcher-and-Updates) for navigation and [Graphics and Turnip](Graphics-and-Turnip) for driver selection.
+
 ## Updates and data
 
 - The launcher offers **Play** and **Check for updates**. Update checking contacts GitHub only when tapped and opens the newest release page, including prereleases. Nothing is downloaded or installed automatically. The Windows builder has the same check.
 - **Install updates over the existing app with the matching signing certificate. Do not uninstall or clear app data:** that deletes saves/settings.
 - A working installation does not need reimporting for every update. For a new prebuilt import, use the builder matching the app version; other versioned ZIPs are refused.
 - Existing game folders are not overwritten by import. See [Troubleshooting](Troubleshooting) if setup reports an error.
+
+[Next: Launcher and updates](Launcher-and-Updates)
