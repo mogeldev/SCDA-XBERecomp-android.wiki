@@ -12,7 +12,19 @@ The fixed layout follows Microsoft's thumb-arc guidance:
 
 Touch input acts as player 1's controller, so controller rebinding also applies. Looking uses the right stick, not a free-swipe area. Button presses provide short haptic feedback.
 
-## Settings
+## Gyro aiming (testing.7+)
+
+Open **Recomp Settings → CONTROLLER → GYRO**. Enable **GYRO AIMING** (off by default) and select **GYRO SOURCE → PHONE** (Android default). Existing source selections are preserved.
+
+Phone gyro requires both a gyroscope and accelerometer. It adds camera motion **only while aiming a weapon or using the sniper scope**, alongside touch/stick look. Controller gyro remains available through CONTROLLER source.
+
+- Adjust **GYRO SENSITIVITY** and **GYRO AXIS** (YAW / ROLL / WORLD).
+- **INVERT X AXIS / INVERT Y AXIS** here are independent of stick inversion. Older settings inherit the previous stick inversion to preserve gyro direction.
+- Select **CALIBRATE GYRO**, then rest the phone still for about two seconds. The status refreshes to **DONE**, or **RETRY** after ten seconds without a valid still window.
+- Phone mode does not use the controller-only activation/recenter buttons (shown as NONE). It works even with the touch overlay hidden.
+- Focus loss/pause stops phone input and discards pending motion. Both landscape orientations are supported; broader device/sensor testing remains open.
+
+## Touch settings
 
 Open **Recomp Settings → CONTROLLER → GENERAL**:
 

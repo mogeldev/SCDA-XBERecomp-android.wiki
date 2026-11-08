@@ -1,6 +1,8 @@
 # Compatibility
 
-**Testing prereleases, not stable.** Current documented release: [0.1.0-testing.6](https://github.com/mogeldev/SCDA-XBERecomp-android/releases/tag/v0.1.0-testing.6).
+**Testing prereleases, not stable.** Current documented release: [0.1.0-testing.7](https://github.com/mogeldev/SCDA-XBERecomp-android/releases/tag/v0.1.0-testing.7).
+
+Phone gyro and follow-up behavior were user-confirmed on Adreno 710 in the pre-release test build. The exact testing.7 APK passed an in-place install/launcher check on Android 15 x86_64 emulator; it was not retested on physical ARM64 hardware. Broader sensor coverage and physical-controller gyro regression checks remain open.
 
 ## Recorded coverage
 
