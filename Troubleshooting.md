@@ -14,7 +14,7 @@ Verify the [supported original-Xbox game and hashes](Setup). PC and Xbox 360 fil
 
 ## No on-device compilation on x86_64
 
-This is expected. Use the matching Windows builder to create the dual-ABI game ZIP, then import that ZIP. Android selects x86_64 automatically.
+Expected in 0.2.0-testing.2 and earlier. Use the matching Windows builder to create the dual-ABI game ZIP, then import that ZIP; Android selects x86_64 automatically. The next release adds on-device compilation for x86_64.
 
 ## Import or compilation stops
 

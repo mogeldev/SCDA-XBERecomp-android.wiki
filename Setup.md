@@ -33,7 +33,7 @@ A compatible XISO made from this disc also works. For an extracted folder, provi
 
 ## Windows builder: one ZIP for ARM64 and x86_64
 
-Optional on ARM64; **required for the x86_64 prebuilt-game workflow**. On-device compilation is ARM64-only.
+Optional on ARM64; **required on x86_64 in 0.2.0-testing.2 and earlier**, where on-device compilation is ARM64-only. On-device compilation for x86_64 is planned for the next release.
 
 1. Download `SCDA-Android-<version>-Windows-Builder.zip` with the **same version as the app**. The builder runs on Windows 10/11 x64.
 2. Extract the complete package into a writable folder and run `SCDA-Android-Builder.exe`. Keep the companion scripts, `compiler/` and `licenses/` folders together.

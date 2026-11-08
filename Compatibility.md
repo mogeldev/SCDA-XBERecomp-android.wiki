@@ -45,7 +45,7 @@ Use **Share device report** in the launcher, choose your result and submit it th
 ## Open coverage and limits
 
 - Campaign only: no co-op, versus or networking.
-- Local compilation is ARM64-only; x86_64 needs the matching Windows-builder game ZIP.
+- In 0.2.0-testing.2, local compilation is ARM64-only; x86_64 needs the matching Windows-builder game ZIP. x86_64 on-device compilation is implemented for the next release and reached the title screen on the x86_64 emulator; physical x86_64 devices remain untested.
 - Other Adreno GPUs/firmware, other Mali drivers, physical x86_64 and 16-KiB devices remain unverified.
 - Extended campaign/Turnip stability, other level transitions, comprehensive visuals, lifecycle/failure recovery and low-storage stress remain open.
 - Supported import formats do not imply exhaustive testing of every archive variant, picker or error path.
