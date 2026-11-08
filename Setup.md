@@ -2,7 +2,7 @@
 
 [Home](Home) → Setup
 
-Current release: **[0.2.0-testing.2](https://github.com/mogeldev/SCDA-XBERecomp-android/releases/tag/v0.2.0-testing.2)** (prerelease).
+Current release: **[0.2.0-testing.3](https://github.com/mogeldev/SCDA-XBERecomp-android/releases/tag/v0.2.0-testing.3)** (prerelease).
 
 ## Requirements
 
@@ -24,16 +24,16 @@ Redump-verified **Tom Clancy's Splinter Cell - Double Agent (USA, Europe) (En,Fr
 
 A compatible XISO made from this disc also works. For an extracted folder, provide `default.xbe`, `Default/` and `Media/`. Other game builds are unsupported. These are verification hashes, not download links.
 
-## ARM64: compile on your device
+## Compile on your device
 
-1. Install `scda-debug.apk` from the [releases page](https://github.com/mogeldev/SCDA-XBERecomp-android/releases) and open SCDA. The APK includes both ARM64 and x86_64 runtimes.
+1. Install `scda-debug.apk` from the [releases page](https://github.com/mogeldev/SCDA-XBERecomp-android/releases) and open SCDA. The APK includes ARM64 and x86_64 runtimes and compiler tools; on-device compilation works on both from 0.2.0-testing.3 (earlier releases: ARM64 only).
 2. Import **ISO/XISO, ZIP, 7z, RAR or TAR**, or select an extracted game folder. Archives may contain one ISO or one game folder. Encrypted/split archives and CHD/CSO/CCI are unsupported.
-3. Keep setup open. Compilation took about **6–8 minutes on the tested Adreno 710 phone**, excluding import time; other devices may take longer. Back cancels; **Compile / resume** retains verified compiler work.
+3. Keep setup open. Compilation took about **6–8 minutes on the tested Adreno 710 phone**, excluding import time; other devices may take longer. On an x86_64 emulator it took about 5 minutes. Back cancels; **Compile / resume** retains verified compiler work.
 4. After successful setup, the game launches. Start with **50% render resolution** and use [touch controls or a controller](Controls).
 
 ## Windows builder: one ZIP for ARM64 and x86_64
 
-Optional on ARM64; **required on x86_64 in 0.2.0-testing.2 and earlier**, where on-device compilation is ARM64-only. On-device compilation for x86_64 is planned for the next release.
+Optional on ARM64 and x86_64 from 0.2.0-testing.3. In 0.2.0-testing.2 and earlier, it is required on x86_64, where on-device compilation is ARM64-only.
 
 1. Download `SCDA-Android-<version>-Windows-Builder.zip` with the **same version as the app**. The builder runs on Windows 10/11 x64.
 2. Extract the complete package into a writable folder and run `SCDA-Android-Builder.exe`. Keep the companion scripts, `compiler/` and `licenses/` folders together.

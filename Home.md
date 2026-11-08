@@ -2,7 +2,7 @@
 
 Unofficial Android port of the **original-Xbox Splinter Cell: Double Agent recompilation**. Campaign only. Bring your own supported Xbox game; no game content is included.
 
-**Current release: [0.2.0-testing.2](https://github.com/mogeldev/SCDA-XBERecomp-android/releases/tag/v0.2.0-testing.2)** — testing prerelease, not stable. One APK supports **ARM64 + x86_64**. Android 10 remains experimental.
+**Current release: [0.2.0-testing.3](https://github.com/mogeldev/SCDA-XBERecomp-android/releases/tag/v0.2.0-testing.3)** — testing prerelease, not stable. One APK supports **ARM64 + x86_64**. Android 10 remains experimental.
 
 ## Start here
 
@@ -18,6 +18,8 @@ Unofficial Android port of the **original-Xbox Splinter Cell: Double Agent recom
 **Updating? Install over the existing app. Do not uninstall or clear app data:** that deletes saves/settings. A working game installation does not need reimporting for an ordinary update.
 
 ## What's new
+
+**0.2.0-testing.3:** **on-device compilation on x86_64**, like ARM64 — the Windows builder is now optional everywhere. The APK is about 219 MB because it carries compiler tools for both architectures. See [Setup](Setup#compile-on-your-device).
 
 **0.2.0-testing.2:** manual **Share device report** in the launcher — preview, then share or open a GitHub issue draft. Nothing is sent automatically. See [Launcher and updates](Launcher-and-Updates#share-device-report).
 
