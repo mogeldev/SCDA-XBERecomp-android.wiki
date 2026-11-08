@@ -2,7 +2,7 @@
 
 [Home](Home) → Setup
 
-Current release: **[0.2.0-testing.1](https://github.com/mogeldev/SCDA-XBERecomp-android/releases/tag/v0.2.0-testing.1)** (prerelease).
+Current release: **[0.2.0-testing.2](https://github.com/mogeldev/SCDA-XBERecomp-android/releases/tag/v0.2.0-testing.2)** (prerelease).
 
 ## Requirements
 

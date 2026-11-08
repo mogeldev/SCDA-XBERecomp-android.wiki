@@ -11,7 +11,7 @@
 6. [Troubleshooting](Troubleshooting)
 
 ### Project
-- [Download 0.2.0-testing.1](https://github.com/mogeldev/SCDA-XBERecomp-android/releases/tag/v0.2.0-testing.1)
+- [Download 0.2.0-testing.2](https://github.com/mogeldev/SCDA-XBERecomp-android/releases/tag/v0.2.0-testing.2)
 - [All releases](https://github.com/mogeldev/SCDA-XBERecomp-android/releases)
 - [Report a bug](https://github.com/mogeldev/SCDA-XBERecomp-android/issues)
 - [Source & build docs](https://github.com/mogeldev/SCDA-XBERecomp-android)

@@ -48,6 +48,8 @@ Long menus and notices scroll. Back returns from license text to the list, then 
 
 ## Report a bug
 
+For compatibility results, the launcher's **Share device report** pre-fills device, Android and GPU/driver details. Review it before sending; nothing is sent automatically.
+
 [Open a GitHub issue](https://github.com/mogeldev/SCDA-XBERecomp-android/issues) with:
 
 - App version, device model, Android version and GPU/driver if known.

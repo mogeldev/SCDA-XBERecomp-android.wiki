@@ -2,16 +2,17 @@
 
 [Home](Home) → Compatibility
 
-**Current documented release: [0.2.0-testing.1](https://github.com/mogeldev/SCDA-XBERecomp-android/releases/tag/v0.2.0-testing.1)** — testing prerelease, not stable. Minimum Android 10 / Vulkan 1.1; ARM64 and x86_64 runtimes. Android 10 remains experimental.
+**Current documented release: [0.2.0-testing.2](https://github.com/mogeldev/SCDA-XBERecomp-android/releases/tag/v0.2.0-testing.2)** — testing prerelease, not stable. Minimum Android 10 / Vulkan 1.1; ARM64 and x86_64 runtimes. Android 10 remains experimental.
 
 ## Current test coverage
 
 | Device / build | Confirmed scope |
 |---|---|
 | Redmi Note 13 Pro 5G · Adreno 710 · Android 16 · preceding 0.2.0 test builds | User confirmed fresh launcher setup/import/compilation/game start; Turnip gameplay without apparent visual issues; automatic GPU detection and switching back. Logs verified chip `0x07010000` and actual Turnip/manufacturer loading. |
+| Android 15 x86_64 emulator · exact 0.2.0-testing.2 release APK | In-place installation, version, installed game retained, Turnip hidden, device-report preview shows "Not recorded" right after the update. Not checked on physical hardware. |
 | Android 15 x86_64 emulator · exact 0.2.0-testing.1 release APK | In-place installation, launcher/version check, existing installed game retained, unsupported Turnip option hidden. This final-release check did not replay campaign gameplay or repeat import. |
 
-**The final version-bumped 0.2.0-testing.1 APK was not retested on physical hardware.** The phone result above concerns the preceding test builds. Supported-GPU detection is based on source tables, not physical testing of all listed devices.
+**Neither final release APK (0.2.0-testing.1 / .2) was retested on physical hardware.** The phone result above concerns the preceding test builds. Supported-GPU detection is based on source tables, not physical testing of all listed devices.
 
 ## Earlier coverage (still limited to those builds)
 
@@ -36,6 +37,10 @@ Optional, ARM64 Adreno only, manufacturer remains default. Detection uses the ex
 An automatic shader-compiler workaround applies only to **ARM vendor `0x13B5`, GPU name `Mali-G51`, driver `0x04800000` (r18p0)**. That driver crashes on `NoPerspective` interpolation; the workaround reconstructs the intended screen-linear value without the qualifier. No user setting is required.
 
 Other Mali models/driver versions retain the original shader path and are not covered by this result. Turnip does not support Mali.
+
+## Help extend this table
+
+Use **Share device report** in the launcher, choose your result and submit it through GitHub (public) or share it another way. Reports are player-submitted evidence, not certification.
 
 ## Open coverage and limits
 

@@ -16,8 +16,21 @@ The native **SCDA - Android** launcher runs in landscape. Touch a menu row or us
 | **Check for updates** | Contact GitHub on request and offer the newer release page |
 | **Requirements** | Browse game, setup, storage, device, controls and data guidance |
 | **Licenses** | Browse actual packaged notices and open their full text |
+| **Share device report** | Preview a compatibility report, then share it or open a GitHub issue draft (0.2.0-testing.2+) |
 
 The menu adapts to the installation state. Once the game is installed, import choices are hidden. Import does not overwrite an existing game folder. The driver option is not available on Mali or x86_64.
+
+## Share device report
+
+Available from 0.2.0-testing.2. Nothing is sent automatically and there is no upload server.
+
+1. Choose **Share device report**. A preview shows exactly what will be included.
+2. Pick your result — not tested / starts / gameplay works / graphics issues / crashes — and add optional notes (max. 600 characters).
+3. Choose **Share** (Android share menu), **Review on GitHub** (editable issue draft in your browser; you submit it yourself) or **Cancel**.
+
+**Included:** app version, manufacturer/model, Android version, processor type, selected Vulkan driver, Turnip eligibility, and the GPU/Vulkan/driver actually used at the last game start. Before the first game start after an install or update it says *Not recorded*. **Not included:** device IDs, accounts, file paths, logs, saves or game files.
+
+GitHub issues are **public and linked to your account** — keep personal information out of the notes. A report is evidence from one player, not proof of full compatibility.
 
 ## During setup
 
