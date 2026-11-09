@@ -4,19 +4,14 @@
 
 ## Tested scope
 
-Results apply to the builds listed—not automatically to every newer APK.
+Each device appears once, with its latest tested build. Earlier feature checks are marked separately; they were not all repeated on that build.
 
-| Device | Build / evidence | Confirmed |
+| Device | Latest tested build | Confirmed |
 |---|---|---|
-| Adreno 710 | Pre-release 0.3.0-testing.2 test build; exported ZIP inspected | ZIP integrity, 13 game logs, README and Vulkan report; Turnip v4.5 recorded |
-| Redmi Note 13 Pro 5G · Adreno 710 · Android 16 | 0.3.0-testing.1 test builds | Solo/Credits/Exit menu; FXAA/SMAA with little reported performance impact |
-| Same phone | 0.2.0-era test builds | ISO import, on-device compilation, gameplay; Turnip/manufacturer switching and actual driver loading |
-| Android 15 x86_64 emulator · 6 cores, 12 GB | 0.2.0-testing.3 test build | ISO import, local compilation and getting in-game |
-| Android 15 x86_64 emulator | Exact 0.2.0-testing.1 / .2 APKs | In-place upgrade, retained game, launcher; Turnip hidden; .2 device-report preview |
+| Redmi Note 13 Pro 5G · Adreno 710 · Android 16 | Pre-release 0.3.0-testing.2 test build | ZIP log export validated; Turnip v4.5 recorded. Earlier builds: import/compile/gameplay, driver switching, touch/gyro, Solo/Credits/Exit menu and FXAA/SMAA. |
 | Huawei AGS3K · Mali-G51 · Android 10 | Experimental 0.1.0-testing.5-era build | First-run compilation, launch and gameplay with good-looking visuals |
-| Adreno 710 phone | Earlier test builds | Touch controls and phone gyro |
 
-**Exact 0.3.0-testing.1 / .2 release APKs were not separately device-tested.** The ZIP-export test does not cover picker/storage failures or setup-error capture on-device. Older builder-based emulator tests reached intro/title; the later on-device compilation test above reached in-game.
+**Exact 0.3.0-testing.1 / .2 release APKs were not separately device-tested.** The ZIP-export test does not cover picker/storage failures or setup-error capture on-device.
 
 The phone's **level 1 → level 2 transition** worked repeatedly, but the exact build and responsible change were not recorded. Other transitions remain unverified.
 
