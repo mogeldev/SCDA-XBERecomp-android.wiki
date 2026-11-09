@@ -11,6 +11,7 @@
 | [POCO X6](https://www.gsmarena.com/xiaomi_poco_x6-12723.php) (23122PCD1G) · Snapdragon 7s Gen 2 / Adreno 710 · Android 16 | 0.3.0-testing.2 | User confirms the same features as Redmi Note 13 Pro 5G: ZIP log export, Turnip v4.5, import/compile/gameplay, driver switching, touch/gyro, Solo/Credits/Exit menu and FXAA/SMAA. |
 | [REDMAGIC 11 Pro (Global)](https://www.gsmarena.com/zte_nubia_redmagic_11_pro_5g_int-14277.php) · Snapdragon 8 Elite Gen 5 / Adreno 840 | - | Reported working. Specs list Android 16; tested OS version, app version, driver and detailed test scope not supplied. |
 | [Xiaomi Mi 9T Pro](https://www.gsmarena.com/xiaomi_mi_9t_pro-9791.php) · Snapdragon 855 / Adreno 640 | - | Reported working. Tested Android version, app version, driver and detailed test scope not supplied. |
+| [Xiaomi Redmi 14C 5G](https://www.gsmarena.com/xiaomi_redmi_14c_5g-13595.php) · Snapdragon 4 Gen 2 / Adreno 613 | - | Reported working. Specs list Android 14; tested OS version, app version, driver and detailed test scope not supplied. |
 | [Huawei MatePad T 10s](https://www.gsmarena.com/huawei_matepad_t_10s-10494.php) (AGS3K) · Kirin 710A / Mali-G51 MP4 · Android 10 | 0.1.0-testing.5 | First-run compilation, launch and gameplay with good-looking visuals |
 
 ## Driver limits
