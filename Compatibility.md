@@ -1,58 +1,42 @@
 # Compatibility
 
-[Home](Home) → Compatibility
+**Current release: [0.3.0-testing.2](https://github.com/mogeldev/SCDA-XBERecomp-android/releases/tag/v0.3.0-testing.2)** — testing prerelease. Android 10+ / Vulkan 1.1, ARM64 and x86_64. Android 10 remains experimental.
 
-**Current documented release: [0.3.0-testing.1](https://github.com/mogeldev/SCDA-XBERecomp-android/releases/tag/v0.3.0-testing.1)** — testing prerelease, not stable. Minimum Android 10 / Vulkan 1.1; ARM64 and x86_64 runtimes. Android 10 remains experimental.
+## Tested scope
 
-## Current test coverage
+Results apply to the builds listed—not automatically to every newer APK.
 
-| Device / build | Confirmed scope |
-|---|---|
-| Redmi Note 13 Pro 5G · Adreno 710 · Android 16 · test builds of 0.3.0-testing.1 source | User confirmed the Solo/Credits/Exit main menu, and FXAA/SMAA working with barely any performance impact. The exact release APK was not separately device-tested. |
-| Android 15 x86_64 emulator (6 cores, 12 GB) · test build of 0.2.0-testing.3 source | User confirmed full ISO import through the file picker, on-device compilation and getting in-game. |
-| Redmi Note 13 Pro 5G · Adreno 710 · Android 16 · test build of 0.2.0-testing.3 source | User confirmed full on-device compilation and getting in-game. |
-| Redmi Note 13 Pro 5G · Adreno 710 · Android 16 · preceding 0.2.0 test builds | User confirmed fresh launcher setup/import/compilation/game start; Turnip gameplay without apparent visual issues; automatic GPU detection and switching back. Logs verified chip `0x07010000` and actual Turnip/manufacturer loading. |
-| Android 15 x86_64 emulator · exact 0.2.0-testing.2 release APK | In-place installation, version, installed game retained, Turnip hidden, device-report preview shows "Not recorded" right after the update. Not checked on physical hardware. |
-| Android 15 x86_64 emulator · exact 0.2.0-testing.1 release APK | In-place installation, launcher/version check, existing installed game retained, unsupported Turnip option hidden. This final-release check did not replay campaign gameplay or repeat import. |
+| Device | Build / evidence | Confirmed |
+|---|---|---|
+| Adreno 710 | Pre-release 0.3.0-testing.2 test build; exported ZIP inspected | ZIP integrity, 13 game logs, README and Vulkan report; Turnip v4.5 recorded |
+| Redmi Note 13 Pro 5G · Adreno 710 · Android 16 | 0.3.0-testing.1 test builds | Solo/Credits/Exit menu; FXAA/SMAA with little reported performance impact |
+| Same phone | 0.2.0-era test builds | ISO import, on-device compilation, gameplay; Turnip/manufacturer switching and actual driver loading |
+| Android 15 x86_64 emulator · 6 cores, 12 GB | 0.2.0-testing.3 test build | ISO import, local compilation and getting in-game |
+| Android 15 x86_64 emulator | Exact 0.2.0-testing.1 / .2 APKs | In-place upgrade, retained game, launcher; Turnip hidden; .2 device-report preview |
+| Huawei AGS3K · Mali-G51 · Android 10 | Experimental 0.1.0-testing.5-era build | First-run compilation, launch and gameplay with good-looking visuals |
+| Adreno 710 phone | Earlier test builds | Touch controls and phone gyro |
 
-**Neither final release APK (0.2.0-testing.1 / .2) was retested on physical hardware.** The phone result above concerns the preceding test builds. Supported-GPU detection is based on source tables, not physical testing of all listed devices.
+**Exact 0.3.0-testing.1 / .2 release APKs were not separately device-tested.** The ZIP-export test does not cover picker/storage failures or setup-error capture on-device. Older builder-based emulator tests reached intro/title; the later on-device compilation test above reached in-game.
 
-## Earlier coverage (still limited to those builds)
+The phone's **level 1 → level 2 transition** worked repeatedly, but the exact build and responsible change were not recorded. Other transitions remain unverified.
 
-| Device | Recorded result |
-|---|---|
-| Adreno 710 phone | On-device compilation, gameplay, touch controls and phone gyro were user-confirmed in earlier test builds. |
-| Huawei AGS3K · Mali-G51 · Android 10 | Full first-run compilation, launch and gameplay with good-looking visuals confirmed on the experimental testing.5-era build. Not a new 0.2.0 test. |
-| Android 15 x86_64 emulator · testing.6 | Normal file-picker import selected the correct ABI from the dual-ABI builder ZIP. Windows-built library reached intro/title with private campaign assets. Campaign gameplay remains unverified. |
+## Driver limits
 
-The previously problematic **level 1 → level 2 transition** worked repeatedly on the phone. The exact installed version was not recorded and the responsible change is unknown. This does not establish coverage of other transitions.
+- **Turnip:** ARM64, source-listed Adreno chips; only Adreno 710 physically validated. [Selection, recovery and benchmark scope](Graphics-and-Turnip).
+- **Mali-G51 workaround:** automatic only for ARM vendor `0x13B5`, GPU `Mali-G51`, driver `0x04800000` (r18p0). Avoids a `NoPerspective` shader-compiler crash by reconstructing screen-linear interpolation. Other Mali drivers retain the original path; Turnip cannot be used on Mali.
 
-No further maintainer tablet testing is planned. Historical tablet results are retained; broader community testing is welcome.
+## Not established
 
-## Driver-specific behavior
+- Other GPUs/firmware, physical x86_64 and 16-KiB page devices.
+- Full campaign, all transitions, long-term Turnip stability or complete visual accuracy.
+- FXAA/SMAA on Mali/weaker GPUs; per-pass AA timing.
+- Every archive variant, picker, low-storage/error recovery or lifecycle case.
+- Broad phone-sensor compatibility and physical-controller gyro regression coverage.
 
-### Turnip
+Campaign only; no co-op, versus or networking. No further maintainer tablet tests are planned; community results are welcome.
 
-Optional, ARM64 Adreno only, manufacturer remains default. Detection uses the exact bundled Mesa table. Only Adreno 710 is physically verified. See [Graphics and Turnip](Graphics-and-Turnip) for activation, recovery and the bounded ~11% single-scene result.
+## Submit a result
 
-### Mali-G51
+Use launcher **Share device report**; for failures also [export logs](Launcher-and-Updates#export-error-logs). State the exact version, scene and driver. Reports are player evidence, not certification.
 
-An automatic shader-compiler workaround applies only to **ARM vendor `0x13B5`, GPU name `Mali-G51`, driver `0x04800000` (r18p0)**. That driver crashes on `NoPerspective` interpolation; the workaround reconstructs the intended screen-linear value without the qualifier. No user setting is required.
-
-Other Mali models/driver versions retain the original shader path and are not covered by this result. Turnip does not support Mali.
-
-## Help extend this table
-
-Use **Share device report** in the launcher, choose your result and submit it through GitHub (public) or share it another way. Reports are player-submitted evidence, not certification.
-
-## Open coverage and limits
-
-- Campaign only: no co-op, versus or networking. From 0.3.0-testing.1 the main menu no longer lists Coop or Versus.
-- FXAA/SMAA cost was not measured per pass; Mali and weaker GPUs are untested.
-- Local compilation works on ARM64 and x86_64 from 0.2.0-testing.3 (earlier: ARM64 only). Physical x86_64 devices remain untested.
-- Other Adreno GPUs/firmware, other Mali drivers, physical x86_64 and 16-KiB devices remain unverified.
-- Extended campaign/Turnip stability, other level transitions, comprehensive visuals, lifecycle/failure recovery and low-storage stress remain open.
-- Supported import formats do not imply exhaustive testing of every archive variant, picker or error path.
-- Phone gyro requires both sensors; broader sensor coverage and physical-controller gyro regression checks remain open.
-
-[Release-specific evidence](https://github.com/mogeldev/SCDA-XBERecomp-android/releases) · [Technical history](https://github.com/mogeldev/SCDA-XBERecomp-android/blob/main/ANDROID_PORT_NOTES.md) · [Troubleshooting](Troubleshooting)
+[Release evidence](https://github.com/mogeldev/SCDA-XBERecomp-android/releases) · [Technical history](https://github.com/mogeldev/SCDA-XBERecomp-android/blob/main/ANDROID_PORT_NOTES.md)

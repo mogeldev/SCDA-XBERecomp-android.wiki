@@ -1,68 +1,60 @@
 # Graphics and Turnip
 
-[Home](Home) → Graphics and Turnip
+## Starting settings
 
-## Start with the manufacturer driver
-
-The manufacturer Vulkan driver is the default. Start around **50% render resolution** if performance is low, then adjust for your device. Compare changes in the same gameplay scene with the same camera, vision mode and resolution. Do not judge campaign performance solely by a title screen.
-
-The in-game **Recomp Settings → PERFORMANCE** page also contains presentation scaling and glow/effect quality controls. Faster options can affect rendering; change one setting at a time and check the picture. Menu labels describe the relevant trade-offs.
+- Start with the **manufacturer driver** and about **50% render resolution**.
+- Change one option at a time; compare the same scene, camera and vision mode.
+- **Recomp Settings → PERFORMANCE** contains presentation scaling and glow/effect controls. Faster options can change the picture.
+- Menu FPS is not a campaign-performance benchmark.
 
 ## Anti-aliasing and texture filtering
 
-From 0.3.0-testing.1, **Recomp Settings → GRAPHICS** offers:
+**Recomp Settings → GRAPHICS**:
 
 | Setting | Options | Default |
 |---|---|---|
-| **ANTI-ALIASING** | OFF · FXAA (FAST) · SMAA | SMAA |
-| **ANISOTROPIC FILTERING** | OFF · 2x · 4x · 8x · 16x | 4x |
+| ANTI-ALIASING | OFF / FXAA (FAST) / SMAA | **SMAA** |
+| ANISOTROPIC FILTERING | OFF / 2x / 4x / 8x / 16x | **4x** |
 
-Anti-aliasing smooths the finished frame (HUD included) at render resolution, before it is scaled to the screen. At low render resolutions the effect is weaker and the picture slightly softer; FXAA is the cheaper choice. On Adreno 710 both had barely any performance impact in user testing. Switching applies immediately; the first switch may stutter once while shaders compile.
+Anti-aliasing smooths the finished frame, including HUD, at render resolution before upscaling. FXAA is the cheaper option; low resolutions can look softer. Switching applies live; first use can stutter while shaders compile.
 
-New defaults apply only to new or reset settings. Saved choices are kept on update; change them in the menu or use **Restore defaults**.
+Both modes worked with little reported performance impact on Adreno 710. No per-pass timing or Mali AA validation is available. Defaults apply only to new/reset settings; updates preserve saved choices.
 
-## Optional Turnip (0.2.0-testing.1+)
+## Optional Turnip
 
-The APK includes the unmodified ARM64 **universal v4.5** driver from [Vauzi-17/710](https://github.com/Vauzi-17/710/releases/tag/4.5), not its SW or WIN variants. No root is required; it affects only this app, not the system driver.
+Bundled ARM64 **universal v4.5** from [Vauzi-17/710](https://github.com/Vauzi-17/710/releases/tag/4.5), not SW/WIN variants. No root; changes only this app's driver. Manufacturer remains default.
 
-### Which devices get the option?
+| Device | Availability |
+|---|---|
+| ARM64 Adreno matching the bundled Mesa A6xx–A8xx table via KGSL chip ID | Turnip option offered; not enabled automatically |
+| Mali, x86_64, unsupported/unknown chip or failed detection | Manufacturer path |
+| Previously selected Turnip, detection now fails | Recovery selection remains visible; manufacturer path used |
 
-The app reads the Adreno chip ID through Qualcomm's KGSL interface and matches it against the **exact bundled Mesa revision's A6xx–A8xx device table**. The driver and loader require ARM64.
-
-- Supported matches see the option in the launcher and in-game PERFORMANCE menu.
-- Unknown GPUs, older unsupported Adreno GPUs, Mali and x86_64 retain the manufacturer path.
-- If Turnip is still selected but detection no longer succeeds, recovery selection remains visible and the game uses the manufacturer path.
-- Detection does **not** automatically enable Turnip.
-
-Source-listed support is not proof of successful gameplay on every firmware or chip. **Only Adreno 710 has physical validation for this integration.**
+**Only Adreno 710 has physical validation.** A table match does not guarantee gameplay on every chip/firmware.
 
 ### Switch drivers
 
-1. In the launcher choose **Vulkan driver**, or use **Recomp Settings → PERFORMANCE → VULKAN DRIVER**.
+1. Launcher **Vulkan driver**, or **Recomp Settings → PERFORMANCE → VULKAN DRIVER**.
 2. Select **Turnip v4.5 (experimental)** or **Manufacturer**.
-3. **Completely close/force-stop the app, then reopen it.** Returning to the launcher alone is not a full restart. A live Vulkan instance is never switched.
-4. Launch the same scene to compare. Turnip may need to warm its own shader/pipeline caches first.
+3. **Fully close/force-stop and reopen the app.** Returning to the launcher is not enough.
+4. Compare the same scene after caches warm up.
 
-The selection is saved separately from game settings so recovery remains possible without starting the game. Manufacturer and Turnip caches are separated; switching does not delete the old caches. No automatic driver updater or forced GPU-clock setting is added.
+Driver selection is separate from game settings. Each driver keeps separate caches. A log line containing **`verified Turnip driver`** confirms actual activation; the selected option alone does not.
 
 ### If Turnip fails
 
-Fully stop the app, reopen the launcher, select **Manufacturer**, then fully stop/reopen once more and choose Play. **Do not uninstall or clear app data.** If the custom loader cannot open, the app logs a manufacturer fallback. Later initialization failures or native driver crashes may require the manual recovery above.
-
-Logs distinguish the requested loader from the verified driver. A line containing **`verified Turnip driver`** confirms actual Turnip activation; selecting it in a menu alone does not.
+Force-stop → reopen launcher → select **Manufacturer** → force-stop/reopen → Play. **Do not uninstall or clear data.** Loader-open failure can fall back automatically; later initialization failures/crashes may need this manual recovery.
 
 ## Measured result
 
-Redmi Note 13 Pro 5G / Adreno 710, same stationary starting-area scene, 60-second captures:
+Adreno 710, same stationary starting scene, 60-second captures:
 
-| Run | Mean of logged FPS samples | Sample range |
+| Driver | Mean logged FPS | Sample range |
 |---|---:|---:|
-| Manufacturer, first | 62.4 | 61.0–63.7 |
+| Manufacturer | 62.4 | 61.0–63.7 |
 | Turnip v4.5 | 69.3 | 68.2–70.4 |
-| Manufacturer, repeat | 62.3 | 61.0–63.9 |
+| Manufacturer repeat | 62.3 | 61.0–63.9 |
 
-Approximately **11% higher sampled FPS for Turnip in this scene**. Six periodic samples per run, not continuous frame-time measurements or 1% lows. The phone warmed between runs; Android reported thermal status 0 at measurement boundaries, which does not rule out all clock variation. The user reported no visible issues during the initial test.
+About **11% higher sampled FPS in this one scene**. Six periodic samples/run, not frame-time or 1% low measurements. Thermal status was 0 at boundaries; clock variation remains possible. No visible issues reported in the initial test—not a campaign-wide speed, visual-equivalence or stability guarantee.
 
-This is **not** a general speedup promise, campaign-wide test, visual-equivalence proof or long-term stability result.
-
-[Next: Compatibility](Compatibility) · [Report a problem](Troubleshooting#report-a-bug)
+[Compatibility](Compatibility) · [Report a problem](Troubleshooting#report-a-bug)

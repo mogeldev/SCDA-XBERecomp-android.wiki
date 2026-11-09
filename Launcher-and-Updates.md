@@ -1,62 +1,62 @@
 # Launcher and updates
 
-[Home](Home) → Launcher and updates
+Touch a row or use controller/keyboard focus. Long pages scroll; Back returns to the previous page. Import choices disappear once a game is installed. Opening the app icon while the game is running returns to the game.
 
-## New launcher (0.2.0-testing.1)
+## Menu
 
-The native **SCDA - Android** launcher runs in landscape. Touch a menu row or use controller/keyboard focus to select it. Long pages and notices can be scrolled; Back returns to the previous page.
-
-| Entry | Purpose |
+| Entry | Action |
 |---|---|
-| **Play** | Launch an installed game |
-| **Import game file / ZIP** | Open Android's document picker when setup is needed |
-| **Extracted folder** | Select a game folder on devices supporting local compilation |
-| **Compile / resume** | Resume pending local compilation using verified work |
-| **Vulkan driver** | Select Manufacturer or experimental Turnip; only shown on eligible devices, or for recovery when Turnip remains selected |
-| **Check for updates** | Contact GitHub and offer the newer release page; the launcher also checks quietly at each start (0.3.0-testing.1+) |
-| **Requirements** | Browse game, setup, storage, device, controls and data guidance |
-| **Licenses** | Browse actual packaged notices and open their full text |
-| **Share device report** | Preview a compatibility report, then share it or open a GitHub issue draft (0.2.0-testing.2+) |
+| **Play** | Start the installed game |
+| **Import game file / Extracted folder** | Select input using Android's picker |
+| **Compile / resume** | Continue pending compilation with verified work |
+| **Vulkan driver** | Manufacturer / Turnip; eligible Adreno devices or recovery only |
+| **Check for updates** | Check GitHub, including prereleases; open the newer release page |
+| **Requirements / Licenses** | Setup guidance / full packaged notices |
+| **Share device report** | Preview and share device/compatibility details |
+| **Export error logs (ZIP)** | Save diagnostic files to a location you choose |
 
-The menu adapts to the installation state. Once the game is installed, import choices are hidden. Import does not overwrite an existing game folder. The driver option is not available on Mali or x86_64.
+## Export error logs
+
+Available from **0.3.0-testing.2**:
+
+1. Choose **Export error logs (ZIP)**, read the warning, then **Save ZIP**.
+2. Choose a destination in Android's file picker.
+3. Review the ZIP before attaching it to a bug report.
+
+| Included when available | Not included |
+|---|---|
+| Saved game logs (`scda.log` / numbered runs) | Game assets, XBE, compiled game code |
+| Last setup/import/compile error | Saves |
+| Last Vulkan diagnostic report | Full Android logcat buffer |
+| README | Automatic upload |
+
+**Logs can contain file paths.** Older runs and diagnostics may describe earlier app versions or settings. No setup-error file means none was saved; it does not prove setup never failed. An abrupt log ending alone does not prove a crash.
+
+On export failure, the destination may contain an incomplete ZIP: delete that file and retry. Do not delete app data.
 
 ## Share device report
 
-Available from 0.2.0-testing.2. Nothing is sent automatically and there is no upload server.
+Choose a result, optionally add notes, then **Share** or **Review on GitHub**. You review and submit the report yourself; nothing is sent automatically.
 
-1. Choose **Share device report**. A preview shows exactly what will be included.
-2. Pick your result — not tested / starts / gameplay works / graphics issues / crashes — and add optional notes (max. 600 characters).
-3. Choose **Share** (Android share menu), **Review on GitHub** (editable issue draft in your browser; you submit it yourself) or **Cancel**.
+- **Includes:** app version, device model, Android/ABI, driver selection, Turnip eligibility and last recorded GPU/Vulkan driver.
+- **Excludes:** device IDs, accounts, file paths, raw logs, saves and game files.
+- After installing/updating, GPU details say **Not recorded** until a new game start records them.
+- GitHub issues are public and linked to your account. Keep personal information out of notes.
 
-**Included:** app version, manufacturer/model, Android version, processor type, selected Vulkan driver, Turnip eligibility, and the GPU/Vulkan/driver actually used at the last game start. Before the first game start after an install or update it says *Not recorded*. **Not included:** device IDs, accounts, file paths, logs, saves or game files.
-
-GitHub issues are **public and linked to your account** — keep personal information out of the notes. A report is evidence from one player, not proof of full compatibility.
-
-## During setup
-
-Keep the app open. Progress reflects real import/compiler work; percentages are only shown when known. Back requests cancellation. Verified compiler objects can be reused by **Compile / resume**; interrupted extraction may require choosing the input again.
-
-After successful setup, the game launches automatically. See [Setup](Setup) for supported formats and space requirements.
+Use the device report for compatibility details; use the ZIP export for error investigation.
 
 ## Update safely
 
-1. Open **Check for updates**, or visit [GitHub Releases](https://github.com/mogeldev/SCDA-XBERecomp-android/releases).
-2. Download the new APK. Testing versions are prereleases; they are not stable releases.
-3. Install it **over the existing app**, using the same signing certificate.
-4. Open the app and choose **Play**. An ordinary APK update does not require reimporting or recompiling a working installation.
+The launcher checks GitHub quietly at each fresh start and notifies only when a newer release exists. Offline/up-to-date checks stay silent; the manual button shows the result. Nothing is downloaded or installed automatically.
 
-From 0.3.0-testing.1 the launcher checks GitHub quietly at each fresh app start and shows a notice **only when a newer release exists**; no message appears when you are up to date or offline. The check does not download or install anything automatically and includes prereleases.
+1. Download the APK from the offered page or [Releases](https://github.com/mogeldev/SCDA-XBERecomp-android/releases).
+2. Install **over the existing app**, signed with the same certificate.
+3. Choose **Play**. Ordinary updates need no reimport/recompile.
 
-**Never uninstall or clear app data to bypass an update problem.** That deletes saves/settings. If Android reports a signing mismatch, obtain a compatible APK instead. Published certificate SHA-256:
+**Do not uninstall or clear app data to bypass an error:** that deletes saves/settings. Published certificate SHA-256:
 
 `1be501578a55867ac0b1fc488d516d33c07d14cfab2b43a69b8ace81e9cb8233`
 
-The Windows builder is retired from 0.3.0-testing.1: builder ZIPs are refused for new imports; import the game itself instead. Existing installed games are not affected by an app update.
+## Licenses and source
 
-## Notices and corresponding source
-
-**Licenses** displays packaged text, not mockup placeholders. Release downloads include a corresponding-source bundle covering the distributed toolchain materials and the additional pinned Turnip/loader sources.
-
-Turnip binary provenance is based on upstream release metadata and its embedded Mesa revision; it has not been independently rebuilt byte-for-byte. [Technical provenance record](https://github.com/mogeldev/SCDA-XBERecomp-android/blob/main/tools/turnip/SOURCES.md).
-
-[Next: Controls](Controls) · [Troubleshooting](Troubleshooting)
+Each release includes corresponding source and checksums; the launcher displays packaged notices. Turnip provenance is verified against upstream metadata/revision, not an independent byte-for-byte rebuild. [Source record](https://github.com/mogeldev/SCDA-XBERecomp-android/blob/main/tools/turnip/SOURCES.md).
