@@ -10,11 +10,11 @@ Check Android 10+, a 64-bit ARM64/x86_64 device and Vulkan 1.1. Android 10 is ex
 
 ## Unsupported game / builder-version error
 
-Verify the [supported original-Xbox game and hashes](Setup). PC and Xbox 360 files do not work. A versioned prebuilt game ZIP must be created by the Windows builder matching your app version.
+Verify the [supported original-Xbox game and hashes](Setup). PC and Xbox 360 files do not work. The Windows builder is retired from 0.3.0-testing.1 and its game ZIPs are refused: import the game ISO, archive or folder and let the app compile it.
 
 ## No on-device compilation on x86_64
 
-Expected only in 0.2.0-testing.2 and earlier: update to 0.2.0-testing.3 or newer, which compiles on x86_64 too. Alternatively use the matching Windows builder to create the dual-ABI game ZIP and import it; Android selects x86_64 automatically.
+Expected only in 0.2.0-testing.2 and earlier: update to 0.2.0-testing.3 or newer, which compiles on x86_64 too. 
 
 ## Import or compilation stops
 
@@ -53,7 +53,7 @@ For compatibility results, the launcher's **Share device report** pre-fills devi
 [Open a GitHub issue](https://github.com/mogeldev/SCDA-XBERecomp-android/issues) with:
 
 - App version, device model, Android version and GPU/driver if known.
-- Whether setup used on-device compilation or the Windows builder (include builder version).
+- Whether setup used on-device compilation, or (older installs) the Windows builder with its version.
 - Steps to reproduce, level/location, expected result and actual result.
 - Controller/touch/gyro input, render resolution and relevant settings.
 - Manufacturer or Turnip selection, whether you fully restarted after switching, and the actual startup driver log if available.

@@ -2,12 +2,13 @@
 
 [Home](Home) → Compatibility
 
-**Current documented release: [0.2.0-testing.3](https://github.com/mogeldev/SCDA-XBERecomp-android/releases/tag/v0.2.0-testing.3)** — testing prerelease, not stable. Minimum Android 10 / Vulkan 1.1; ARM64 and x86_64 runtimes. Android 10 remains experimental.
+**Current documented release: [0.3.0-testing.1](https://github.com/mogeldev/SCDA-XBERecomp-android/releases/tag/v0.3.0-testing.1)** — testing prerelease, not stable. Minimum Android 10 / Vulkan 1.1; ARM64 and x86_64 runtimes. Android 10 remains experimental.
 
 ## Current test coverage
 
 | Device / build | Confirmed scope |
 |---|---|
+| Redmi Note 13 Pro 5G · Adreno 710 · Android 16 · test builds of 0.3.0-testing.1 source | User confirmed the Solo/Credits/Exit main menu, and FXAA/SMAA working with barely any performance impact. The exact release APK was not separately device-tested. |
 | Android 15 x86_64 emulator (6 cores, 12 GB) · test build of 0.2.0-testing.3 source | User confirmed full ISO import through the file picker, on-device compilation and getting in-game. |
 | Redmi Note 13 Pro 5G · Adreno 710 · Android 16 · test build of 0.2.0-testing.3 source | User confirmed full on-device compilation and getting in-game. |
 | Redmi Note 13 Pro 5G · Adreno 710 · Android 16 · preceding 0.2.0 test builds | User confirmed fresh launcher setup/import/compilation/game start; Turnip gameplay without apparent visual issues; automatic GPU detection and switching back. Logs verified chip `0x07010000` and actual Turnip/manufacturer loading. |
@@ -46,7 +47,8 @@ Use **Share device report** in the launcher, choose your result and submit it th
 
 ## Open coverage and limits
 
-- Campaign only: no co-op, versus or networking.
+- Campaign only: no co-op, versus or networking. From 0.3.0-testing.1 the main menu no longer lists Coop or Versus.
+- FXAA/SMAA cost was not measured per pass; Mali and weaker GPUs are untested.
 - Local compilation works on ARM64 and x86_64 from 0.2.0-testing.3 (earlier: ARM64 only). Physical x86_64 devices remain untested.
 - Other Adreno GPUs/firmware, other Mali drivers, physical x86_64 and 16-KiB devices remain unverified.
 - Extended campaign/Turnip stability, other level transitions, comprehensive visuals, lifecycle/failure recovery and low-storage stress remain open.

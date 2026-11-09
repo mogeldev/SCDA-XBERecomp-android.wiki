@@ -31,19 +31,9 @@ A compatible XISO made from this disc also works. For an extracted folder, provi
 3. Keep setup open. Compilation took about **6–8 minutes on the tested Adreno 710 phone**, excluding import time; other devices may take longer. On an x86_64 emulator it took about 5 minutes. Back cancels; **Compile / resume** retains verified compiler work.
 4. After successful setup, the game launches. Start with **50% render resolution** and use [touch controls or a controller](Controls).
 
-## Windows builder: one ZIP for ARM64 and x86_64
+## Windows builder (retired)
 
-Optional on ARM64 and x86_64 from 0.2.0-testing.3. In 0.2.0-testing.2 and earlier, it is required on x86_64, where on-device compilation is ARM64-only.
-
-1. Download `SCDA-Android-<version>-Windows-Builder.zip` with the **same version as the app**. The builder runs on Windows 10/11 x64.
-2. Extract the complete package into a writable folder and run `SCDA-Android-Builder.exe`. Keep the companion scripts, `compiler/` and `licenses/` folders together.
-3. Select an extracted game folder with **Folder...**, or an original Xbox ISO/XISO with **ISO...**. The source image is not modified.
-4. Choose an output outside the source folder with **Save as...**, then **Build game ZIP**. Both architectures are compiled; completed objects are reused on retry.
-5. Copy the resulting ZIP to Android, open SCDA and import it. The app selects the correct architecture automatically.
-
-No SDK or compiler installation is required on the player's Windows PC. See the [builder documentation](https://github.com/mogeldev/SCDA-XBERecomp-android/blob/main/tools/android-builder/README.md) for storage, retry and packaging details.
-
-**Keep the resulting game ZIP private.** It contains your game and compiled game code, neither of which may be redistributed as part of this project.
+The Windows builder is **retired from 0.3.0-testing.1** and is no longer published. Both ARM64 and x86_64 compile the game on the device. Game ZIPs from a versioned builder are refused for new imports; import the game ISO, archive or folder instead. Older builder downloads remain on their releases for reference only.
 
 ## After setup
 
@@ -51,9 +41,9 @@ The new landscape launcher shows **Play**, update checking, requirements and lic
 
 ## Updates and data
 
-- The launcher offers **Play** and **Check for updates**. Update checking contacts GitHub only when tapped and opens the newest release page, including prereleases. Nothing is downloaded or installed automatically. The Windows builder has the same check.
+- The launcher offers **Play** and **Check for updates**. From 0.3.0-testing.1 the launcher also checks quietly at each start and only notifies you when a newer release (prereleases included) exists; tapping the button shows the result either way. Nothing is downloaded or installed automatically.
 - **Install updates over the existing app with the matching signing certificate. Do not uninstall or clear app data:** that deletes saves/settings.
-- A working installation does not need reimporting for every update. For a new prebuilt import, use the builder matching the app version; other versioned ZIPs are refused.
+- A working installation does not need reimporting for every update.
 - Existing game folders are not overwritten by import. See [Troubleshooting](Troubleshooting) if setup reports an error.
 
 [Next: Launcher and updates](Launcher-and-Updates)

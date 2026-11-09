@@ -8,6 +8,19 @@ The manufacturer Vulkan driver is the default. Start around **50% render resolut
 
 The in-game **Recomp Settings → PERFORMANCE** page also contains presentation scaling and glow/effect quality controls. Faster options can affect rendering; change one setting at a time and check the picture. Menu labels describe the relevant trade-offs.
 
+## Anti-aliasing and texture filtering
+
+From 0.3.0-testing.1, **Recomp Settings → GRAPHICS** offers:
+
+| Setting | Options | Default |
+|---|---|---|
+| **ANTI-ALIASING** | OFF · FXAA (FAST) · SMAA | SMAA |
+| **ANISOTROPIC FILTERING** | OFF · 2x · 4x · 8x · 16x | 4x |
+
+Anti-aliasing smooths the finished frame (HUD included) at render resolution, before it is scaled to the screen. At low render resolutions the effect is weaker and the picture slightly softer; FXAA is the cheaper choice. On Adreno 710 both had barely any performance impact in user testing. Switching applies immediately; the first switch may stutter once while shaders compile.
+
+New defaults apply only to new or reset settings. Saved choices are kept on update; change them in the menu or use **Restore defaults**.
+
 ## Optional Turnip (0.2.0-testing.1+)
 
 The APK includes the unmodified ARM64 **universal v4.5** driver from [Vauzi-17/710](https://github.com/Vauzi-17/710/releases/tag/4.5), not its SW or WIN variants. No root is required; it affects only this app, not the system driver.

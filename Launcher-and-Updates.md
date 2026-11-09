@@ -13,7 +13,7 @@ The native **SCDA - Android** launcher runs in landscape. Touch a menu row or us
 | **Extracted folder** | Select a game folder on devices supporting local compilation |
 | **Compile / resume** | Resume pending local compilation using verified work |
 | **Vulkan driver** | Select Manufacturer or experimental Turnip; only shown on eligible devices, or for recovery when Turnip remains selected |
-| **Check for updates** | Contact GitHub on request and offer the newer release page |
+| **Check for updates** | Contact GitHub and offer the newer release page; the launcher also checks quietly at each start (0.3.0-testing.1+) |
 | **Requirements** | Browse game, setup, storage, device, controls and data guidance |
 | **Licenses** | Browse actual packaged notices and open their full text |
 | **Share device report** | Preview a compatibility report, then share it or open a GitHub issue draft (0.2.0-testing.2+) |
@@ -36,7 +36,7 @@ GitHub issues are **public and linked to your account** — keep personal inform
 
 Keep the app open. Progress reflects real import/compiler work; percentages are only shown when known. Back requests cancellation. Verified compiler objects can be reused by **Compile / resume**; interrupted extraction may require choosing the input again.
 
-After successful setup, the game launches automatically. See [Setup](Setup) for supported formats, space requirements and the Windows-builder alternative.
+After successful setup, the game launches automatically. See [Setup](Setup) for supported formats and space requirements.
 
 ## Update safely
 
@@ -45,13 +45,13 @@ After successful setup, the game launches automatically. See [Setup](Setup) for 
 3. Install it **over the existing app**, using the same signing certificate.
 4. Open the app and choose **Play**. An ordinary APK update does not require reimporting or recompiling a working installation.
 
-The update check does not download or install anything automatically. It includes prereleases and contacts GitHub only when requested.
+From 0.3.0-testing.1 the launcher checks GitHub quietly at each fresh app start and shows a notice **only when a newer release exists**; no message appears when you are up to date or offline. The check does not download or install anything automatically and includes prereleases.
 
 **Never uninstall or clear app data to bypass an update problem.** That deletes saves/settings. If Android reports a signing mismatch, obtain a compatible APK instead. Published certificate SHA-256:
 
 `1be501578a55867ac0b1fc488d516d33c07d14cfab2b43a69b8ace81e9cb8233`
 
-For a **new prebuilt import**, the Windows builder version must match the app. Existing installed games are not rejected merely because the app was updated. Older unversioned ZIP formats remain supported where compatible.
+The Windows builder is retired from 0.3.0-testing.1: builder ZIPs are refused for new imports; import the game itself instead. Existing installed games are not affected by an app update.
 
 ## Notices and corresponding source
 
