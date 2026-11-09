@@ -30,7 +30,7 @@ Bundled ARM64 **universal v4.5** from [Vauzi-17/710](https://github.com/Vauzi-17
 | Mali, x86_64, unsupported/unknown chip or failed detection | Manufacturer path |
 | Previously selected Turnip, detection now fails | Recovery selection remains visible; manufacturer path used |
 
-**Only Adreno 710 has physical validation.** A table match does not guarantee gameplay on every chip/firmware.
+**Adreno 710 has physical validation; Turnip is also user-reported working on MANGMI AIR X (Adreno 610).** A table match does not guarantee gameplay on every chip/firmware.
 
 ### Switch drivers
 
