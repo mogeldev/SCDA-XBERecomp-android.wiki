@@ -4,8 +4,6 @@
 
 ## Tested scope
 
-Each device appears once, with its latest tested build. Earlier feature checks are marked separately; they were not all repeated on that build.
-
 | Device | Latest tested build | Confirmed |
 |---|---|---|
 | [Xiaomi Redmi Note 13 Pro 5G](https://www.gsmarena.com/xiaomi_redmi_note_13_pro-12581.php) · Snapdragon 7s Gen 2 / Adreno 710 · Android 16 | 0.3.0-testing.2 | ZIP log export validated; Turnip v4.5 recorded. Earlier builds: import/compile/gameplay, driver switching, touch/gyro, Solo/Credits/Exit menu and FXAA/SMAA. |
@@ -14,10 +12,6 @@ Each device appears once, with its latest tested build. Earlier feature checks a
 | [REDMAGIC 11 Pro (Global)](https://www.gsmarena.com/zte_nubia_redmagic_11_pro_5g_int-14277.php) · Snapdragon 8 Elite Gen 5 / Adreno 840 | - | Reported working. Specs list Android 16; tested OS version, app version, driver and detailed test scope not supplied. |
 | [Xiaomi Mi 9T Pro](https://www.gsmarena.com/xiaomi_mi_9t_pro-9791.php) · Snapdragon 855 / Adreno 640 | - | Reported working. Tested Android version, app version, driver and detailed test scope not supplied. |
 | [Huawei MatePad T 10s](https://www.gsmarena.com/huawei_matepad_t_10s-10494.php) (AGS3K) · Kirin 710A / Mali-G51 MP4 · Android 10 | 0.1.0-testing.5 | First-run compilation, launch and gameplay with good-looking visuals |
-
-**The exact 0.3.0-testing.2 release is user-confirmed working on MANGMI AIR X and POCO X6.** The Redmi results concern pre-release test builds, not separate checks of the exact 0.3.0-testing.1 / .2 release APKs. The ZIP-export test does not cover picker/storage failures or setup-error capture on-device.
-
-The phone's **level 1 → level 2 transition** worked repeatedly, but the exact build and responsible change were not recorded. Other transitions remain unverified.
 
 ## Driver limits
 
