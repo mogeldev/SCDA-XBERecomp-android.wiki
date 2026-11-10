@@ -2,7 +2,7 @@
 
 Original-Xbox **Splinter Cell: Double Agent** on Android. Campaign only: Solo, Credits and Exit; no co-op, versus or networking. Bring your own supported game; no game content included.
 
-**[Download 0.3.0-testing.2](https://github.com/mogeldev/SCDA-XBERecomp-android/releases/tag/v0.3.0-testing.2)** — testing prerelease, not stable. Android 10+ (10 experimental), ARM64 / x86_64, Vulkan 1.1.
+**[Download 0.4.0-testing.1](https://github.com/mogeldev/SCDA-XBERecomp-android/releases/tag/v0.4.0-testing.1)** — testing prerelease, not stable. Android 10+ (10 experimental), ARM64 / x86_64, Vulkan 1.1.
 
 ## Guides
 
@@ -21,6 +21,7 @@ Original-Xbox **Splinter Cell: Double Agent** on Android. Campaign only: Solo, C
 
 | Version | Changes |
 |---|---|
+| 0.4.0-testing.1 | Narrow render-pass barrier by default on Mali GPUs; GPU SYNC option (Automatic / Relaxed / Strict); Y help for settings |
 | 0.3.0-testing.2 | Launcher **Export error logs (ZIP)**; saved setup errors |
 | 0.3.0-testing.1 | SMAA default, FXAA/off option, 4x anisotropic default, quiet startup update check, Solo/Credits/Exit menu; Windows builder retired |
 | 0.2.0-testing.3 | On-device compilation on x86_64 as well as ARM64 |

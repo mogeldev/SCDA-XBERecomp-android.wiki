@@ -20,6 +20,18 @@ Anti-aliasing smooths the finished frame, including HUD, at render resolution be
 
 Both modes worked with little reported performance impact on Adreno 710. No per-pass timing or Mali AA validation is available. Defaults apply only to new/reset settings; updates preserve saved choices.
 
+## GPU SYNC
+
+**Recomp Settings → PERFORMANCE → GPU SYNC**, applied live:
+
+| Option | Behaviour |
+|---|---|
+| **AUTOMATIC** (default) | Relaxed on ARM Mali GPUs, strict elsewhere |
+| RELAXED | Faster wait between render passes on any GPU |
+| STRICT | Previous behaviour. Use it if effects flicker or look broken |
+
+On a Mali-G51 tablet, one stationary view at 50% render resolution went from about 20.7 to 24.5 FPS. Other GPUs were not measured.
+
 ## Optional Turnip
 
 Bundled ARM64 **universal v4.5** from [Vauzi-17/710](https://github.com/Vauzi-17/710/releases/tag/4.5), not SW/WIN variants. No root; changes only this app's driver. Manufacturer remains default.

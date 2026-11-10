@@ -20,6 +20,7 @@
 - **Turnip missing:** expected on Mali, x86_64, unsupported chips or failed detection. Do not install random driver ZIPs.
 - **Failure after enabling Turnip:** force-stop → launcher → Manufacturer → force-stop/reopen → Play. Switching a menu choice cannot replace a running driver.
 - **Unsure which driver loaded:** check exported Vulkan diagnostics/startup logs; `verified Turnip driver` confirms activation.
+- **Flicker or corrupted effects on Mali:** set **GPU SYNC** to Strict ([details](Graphics-and-Turnip#gpu-sync)) and report the device.
 - **Mali graphics problems:** the workaround covers only one [Mali-G51 driver](Compatibility#driver-limits), not all Mali devices.
 
 ## Controls and launcher

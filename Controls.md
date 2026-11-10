@@ -21,6 +21,10 @@ Touch acts as player 1's controller; controller rebinding applies. Look uses the
 
 Automatic visibility updates shortly after connecting/disconnecting a controller. Reduce opacity if controls obscure the HUD.
 
+## Setting help
+
+With a controller, press **Y** on a row in Recomp Settings or on the CONTROLLER page to read what it does. Help is available in English, French, German, Italian and Spanish. There is no keyboard key for it.
+
 ## Gyro aiming
 
 **Recomp Settings → CONTROLLER → GYRO**:

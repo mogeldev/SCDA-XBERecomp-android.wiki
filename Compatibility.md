@@ -1,6 +1,6 @@
 # Compatibility
 
-**Current release: [0.3.0-testing.2](https://github.com/mogeldev/SCDA-XBERecomp-android/releases/tag/v0.3.0-testing.2)** — testing prerelease. Android 10+ / Vulkan 1.1, ARM64 and x86_64. Android 10 remains experimental.
+**Current release: [0.4.0-testing.1](https://github.com/mogeldev/SCDA-XBERecomp-android/releases/tag/v0.4.0-testing.1)** — testing prerelease. Android 10+ / Vulkan 1.1, ARM64 and x86_64. Android 10 remains experimental.
 
 ## Tested scope
 
@@ -12,7 +12,7 @@
 | [REDMAGIC 11 Pro (Global)](https://www.gsmarena.com/zte_nubia_redmagic_11_pro_5g_int-14277.php) · Snapdragon 8 Elite Gen 5 / Adreno 840 | - |
 | [Xiaomi Mi 9T Pro](https://www.gsmarena.com/xiaomi_mi_9t_pro-9791.php) · Snapdragon 855 / Adreno 640 | - |
 | [Xiaomi Redmi 14C 5G](https://www.gsmarena.com/xiaomi_redmi_14c_5g-13595.php) · Snapdragon 4 Gen 2 / Adreno 613 | - |
-| [Huawei MatePad T 10s](https://www.gsmarena.com/huawei_matepad_t_10s-10494.php) (AGS3K) · Kirin 710A / Mali-G51 MP4 · Android 10 | 0.1.0-testing.5 |
+| [Huawei MatePad T 10s](https://www.gsmarena.com/huawei_matepad_t_10s-10494.php) (AGS3K) · Kirin 710A / Mali-G51 MP4 · Android 10 | 0.4.0-testing.1 (ARM64 test build) |
 | [Retroid Pocket 6](https://www.goretroid.com/en-de/products/retroid-pocket-6-handheld) · Snapdragon 8 Gen 2 / Adreno 740 | - |
 
 ## Driver limits
