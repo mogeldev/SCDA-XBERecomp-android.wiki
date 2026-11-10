@@ -13,6 +13,7 @@
 | [Xiaomi Mi 9T Pro](https://www.gsmarena.com/xiaomi_mi_9t_pro-9791.php) · Snapdragon 855 / Adreno 640 | - | Reported working. Tested Android version, app version, driver and detailed test scope not supplied. |
 | [Xiaomi Redmi 14C 5G](https://www.gsmarena.com/xiaomi_redmi_14c_5g-13595.php) · Snapdragon 4 Gen 2 / Adreno 613 | - | Reported working. Specs list Android 14; tested OS version, app version, driver and detailed test scope not supplied. |
 | [Huawei MatePad T 10s](https://www.gsmarena.com/huawei_matepad_t_10s-10494.php) (AGS3K) · Kirin 710A / Mali-G51 MP4 · Android 10 | 0.1.0-testing.5 | First-run compilation, launch and gameplay with good-looking visuals |
+| [Retroid Pocket 6](https://www.goretroid.com/en-de/products/retroid-pocket-6-handheld) · Snapdragon 8 Gen 2 / Adreno 740 | - | Reported working. Specs list stock Android 13; tested OS version, app version, driver and detailed test scope not supplied. |
 
 ## Driver limits
 
