@@ -1,6 +1,6 @@
 # Compatibility
 
-**Current release: [0.4.0-testing.2](https://github.com/mogeldev/SCDA-XBERecomp-android/releases/tag/v0.4.0-testing.2)** — testing prerelease. Android 10+ / Vulkan 1.1, ARM64 and x86_64. Android 10 remains experimental.
+**Current release: [1.0.0-rc.1](https://github.com/mogeldev/SCDA-XBERecomp-android/releases/tag/v1.0.0-rc.1)** — release candidate (prerelease). Android 10+ / Vulkan 1.1, ARM64 and x86_64. Android 10 remains experimental.
 
 ## Tested scope
 
